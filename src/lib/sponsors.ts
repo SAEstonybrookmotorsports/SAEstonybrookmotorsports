@@ -101,6 +101,13 @@ export type Sponsor = {
       url:"https://sendcutsend.com/",
     },
     {
+      name: "OpenFilament",
+      tier: "Bronze",
+      image: "/images/sponsors/openfilament.webp",
+      alt: "OpenFilament",
+      url: "https://openfilament.com/",
+    },
+    {
       name: "Kenesto",
       tier: "Silver",
       image: "/images/sponsors/kenesto.png",
