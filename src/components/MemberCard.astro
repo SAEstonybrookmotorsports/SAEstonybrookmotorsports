@@ -16,7 +16,7 @@ const { member } = Astro.props as Props;
     <img src={member.image} alt={member.name} width="200" height="200" />
   ) : (
     // preferred: ImageMetadata -> use Picture for optimization
-    <Picture src={member.image} alt={member.name} formats={['avif','webp','png']} />
+    <Picture src={member.image} alt={member.name} formats={['avif','webp','jpg']} />
   )}
 
   <p class="member-name">{member.name}</p>
