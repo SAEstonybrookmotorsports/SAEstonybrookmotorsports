@@ -397,7 +397,7 @@ export const carData: CarData[] = [
     year: "2018",
     carNumber: "22",
     standing: "31st Overall in Oregon",
-    photoUrl: "images/pastcars/2018.png",
+    photoUrl: "images/pastcars/2018.jpg",
     detailPageUrl: "/cars/2018",
     photosLink: [
       { label: "Fabrication", url: "https://photos.app.goo.gl/F8VooVZbv23qnGjA8" },

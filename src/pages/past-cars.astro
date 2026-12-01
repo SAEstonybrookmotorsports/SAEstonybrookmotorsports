@@ -1,29 +1,26 @@
 ---
 // src/pages/PastCars.astro
-import { Picture } from "astro:assets";
+import { Picture, getImage } from "astro:assets";
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { carData } from '../lib/carData';
 import '../styles/global.css';
 import '../styles/pastcars.css';
 
-// Glob import all images from pastcars folder
-const carImages: Record<string, string> = import.meta.glob('../assets/pastcars/*.{jpg,png}', { eager: true, query: '?url', import: 'default' });
+import { getCarImage } from '../lib/carImages';
 
-// Map carData to use the imported URLs
-const sortedCars = [...carData].sort((a, b) => parseInt(b.year) - parseInt(a.year)).map(car => {
-  const fileName = car.photoUrl.split('/').pop(); // e.g., '1988.jpg'
-  const key = `../assets/pastcars/${fileName}`;
-  return {
-    ...car,
-    photoUrl: carImages[key] as string || '/images/placeholder.jpg', // cast as string
-  };
-});
+// Resolve each car's photo to optimizable image metadata (skip cars without one)
+const sortedCars = [...carData]
+  .sort((a, b) => parseInt(b.year) - parseInt(a.year))
+  .map(car => ({ ...car, image: getCarImage(car.photoUrl) }))
+  .filter(car => car.image);
+
+const heroImg = await getImage({ src: getCarImage('1988.jpg')!, width: 1920, format: 'webp' });
 
 ---
 
 <BaseLayout>
   <!-- HERO -->
-  <section class="hero" style="background-image: url('/images/pastcars/1988.jpg'); background-size: cover; background-position: center;">
+  <section class="hero" style={`background-image: url('${heroImg.src}'); background-size: cover; background-position: center;`}>
     <div class="hero-content">
       <h1 class="hero-title">Legacy Cars</h1>
       <p class="hero-sub">Where it All Began</p>
@@ -43,7 +40,7 @@ const sortedCars = [...carData].sort((a, b) => parseInt(b.year) - parseInt(a.yea
         <div class="card-wrapper">
           <a href={car.detailPageUrl} class="past-car-card">
             <Picture 
-              src={car.photoUrl} 
+              src={car.image!} 
               alt={`Car ${car.carNumber} - ${car.year}`} 
               formats={['avif','webp','jpg']} 
               width={400} 
