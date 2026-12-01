@@ -219,9 +219,9 @@ export type Sponsor = {
   ];
   
   export const tierDescriptions: Record<string, string> = {
-    gold: "Our top sponsors who provide major support across all operations.",
-    silver: "Key contributors who help drive critical components of the team.",
-    bronze: "Valued sponsors who help make our work possible.",
+    Gold: "Our top sponsors who provide major support across all operations.",
+    Silver: "Key contributors who help drive critical components of the team.",
+    Bronze: "Valued sponsors who help make our work possible.",
     "Honorable Mentions": "Team alumni and advisors who helped us along the way.",
   };
   
