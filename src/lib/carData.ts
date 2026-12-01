@@ -526,4 +526,13 @@ export const carData: CarData[] = [
       `4 Wheel Independent Suspension`,`CVT, Transaxle, Transfer Case, 4WD`
     ],
   },
+  {
+    // TODO: fill in car number, placement and specs
+    year: "2026",
+    carNumber: "TBD",
+    standing: "Results coming soon",
+    photoUrl: "images/pastcars/2026.jpg",
+    detailPageUrl: "/cars/2026",
+    photosLink: [],
+  },
 ];
