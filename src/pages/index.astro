@@ -2,6 +2,7 @@
 import LogoAnimation from "../components/LogoAnimation.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { sponsors, tierDescriptions } from "../lib/sponsors.ts";
+import { carData } from "../lib/carData";
 
 const tiers = ["Gold", "Silver", "Bronze", "Honorable Mentions"];
 ---
@@ -15,10 +16,6 @@ const tiers = ["Gold", "Silver", "Bronze", "Honorable Mentions"];
     <div class="hero-content">
       <h1 class="hero-title">Stony Brook Motorsports</h1>
       <p class="hero-sub">A Racing Team with History</p>
-      <a href="/past-cars" class="btn-cta">
-        See how we placed at Baja 2025
-        <span class="arrow-circle"></span>
-      </a>
     </div>
   </header>
 
@@ -30,8 +27,8 @@ const tiers = ["Gold", "Silver", "Bronze", "Honorable Mentions"];
     <div class="stat-item" data-target="35">
       <h3>0</h3><p>Competitions</p>
     </div>
-    <div class="stat-item" data-target="120">
-      <h3>0</h3><p>Projects</p>
+    <div class="stat-item" data-target={carData.length}>
+      <h3>0</h3><p>Cars Built</p>
     </div>
   </section>
 
