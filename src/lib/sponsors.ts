@@ -61,7 +61,7 @@ export type Sponsor = {
     {
       name: "Ansys",
       tier: "Gold",
-      image: "/images/sponsors/anysys.png",
+      image: "/images/sponsors/ansys.png",
       alt: "Ansys",
       url: "https://www.ansys.com/",
     },
