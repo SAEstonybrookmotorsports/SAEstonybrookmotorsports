@@ -509,7 +509,7 @@ export const carData: CarData[] = [
     carNumber: "92",
     standing: "40th Overall in Maryland",
     photoUrl: "images/pastcars/2024.jpg",
-    detailPageUrl: "/cars/2024",
+    detailPageUrl: "/cars/2025",
     photosLink: [
       { label: "Fabrication", url: "https://photos.app.goo.gl/" },
       { label: "Involvement Fairs", url: "https://photos.app.goo.gl/" },
