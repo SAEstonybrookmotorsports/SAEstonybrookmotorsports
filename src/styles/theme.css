@@ -1,6 +1,6 @@
 /*───────────────── Hero Section ─────────────────*/
 .hero {
-  --hero-img: url('/images/main-hero.jpg');
+  --hero-img: url('/images/main-hero.avif');
   position: relative;
   height: 70vh;
   background: var(--hero-img) center/cover no-repeat;
@@ -283,7 +283,7 @@
     transform: scale(1.05);
   } 
   .hero.join-hero {
-    --hero-img: url('/images/join-hero.JPG');
+    --hero-img: url('/images/join-hero.avif');
   }
   .contact-block {
     margin-bottom: 2rem;
